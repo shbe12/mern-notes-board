@@ -7,8 +7,8 @@ import toast from "react-hot-toast";
 
 const App = () => {
   return (
-    <div>
-      <button onClick={() => toast.success("congrats")} className="text-red-500 p4 bg-pink-300">Click me</button>
+    <div data-theme="forest">
+      <button className="btn btn-outline">Click me</button>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/create" element={<CreatePage />} />
