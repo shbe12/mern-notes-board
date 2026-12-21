@@ -1,8 +1,14 @@
+//package imports
 import express from "express";
+import cors from "cors"
+import dotenv from "dotenv";
+
+//routes and logic imports
 import notesRoutes from "./routes/notesRoutes.js";
 import {connectDB} from "./config/db.js";
-import dotenv from "dotenv";
 import rateLimiter from "./middleware/rateLimiter.js";
+
+
 
 dotenv.config();
 
@@ -14,6 +20,9 @@ const PORT = process.env.PORT || 5001;
 //middleware
 app.use(express.json()); // this middleware parse JSON bodies: req.body
 app.use(rateLimiter) // this middleware will limit the number of requests a client can make to the server in a given time frame
+app.use(cors({
+  origin: "http://localhost:5173", // allow requests from this origin
+}))
 // a simple custom middleware to log the request method and URL
 // app.use((req,res,next) => {
 //   // console.log("We just got a new request");
